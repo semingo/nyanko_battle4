@@ -1,0 +1,380 @@
+/* ===== グローバルリセット ===== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+body {
+    max-width: 430px;
+    margin: 0 auto;
+    font-family: Arial, sans-serif;
+    background: #333;
+}
+
+/* ===== コンテナ基本設定 ===== */
+
+.container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    background: #f0f0f0;
+}
+
+/* ===== 編成画面レイアウト ===== */
+
+.deck-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    background: #f0f0f0;
+}
+
+.deck-section {
+    height: 35%;
+    padding: 10px;
+    border-bottom: 3px solid #000;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.deck-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.deck {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.slot {
+    background: #f4e3c1;
+    border: 3px solid #000;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 70px;
+    padding: 5px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s;
+    user-select: none;
+}
+
+.slot:hover {
+    background: #f5d99f;
+}
+
+.slot img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+}
+
+.slot.empty {
+    border-style: dashed;
+    background: #e8e8e8;
+    color: #999;
+    font-weight: bold;
+}
+
+.slot.drag-over {
+    background: #d4af37;
+    border-color: #ff6b6b;
+}
+
+.slot.selected {
+    outline: 3px solid #3b82f6;
+    background: #dbeafe;
+}
+
+/* ===== キャラ一覧セクション ===== */
+
+.cat-list-section {
+    height: 55%;
+    padding: 10px;
+    border-bottom: 3px solid #000;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.cat-list {
+    flex: 1;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 5px;
+}
+
+.cat-card {
+    background: #fff;
+    border: 2px solid #000;
+    border-radius: 8px;
+    padding: 5px;
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 65px;
+    transition: transform 0.1s, box-shadow 0.1s;
+    user-select: none;
+}
+
+.cat-card:active {
+    cursor: grabbing;
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.cat-card img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+}
+
+.cat-card.selected {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+}
+
+/* ===== 下部ボタン ===== */
+
+.deck-buttons {
+    height: 10%;
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    border-top: 3px solid #000;
+}
+
+.btn {
+    flex: 1;
+    height: 60px;
+    font-size: 16px;
+    font-weight: bold;
+    border: 3px solid #000;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.1s;
+    color: white;
+}
+
+.btn:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.btn-cancel {
+    background: #6c757d;
+}
+
+.btn-cancel:hover {
+    background: #5a6268;
+}
+
+.btn-confirm {
+    background: #28a745;
+}
+
+.btn-confirm:hover {
+    background: #218838;
+}
+
+/* ===== スクロールバーカスタマイズ ===== */
+
+.deck::-webkit-scrollbar,
+.cat-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.deck::-webkit-scrollbar-track,
+.cat-list::-webkit-scrollbar-track {
+    background: #e0e0e0;
+}
+
+.deck::-webkit-scrollbar-thumb,
+.cat-list::-webkit-scrollbar-thumb {
+    background: #99a0a0;
+    border-radius: 3px;
+}
+
+.deck::-webkit-scrollbar-thumb:hover,
+.cat-list::-webkit-scrollbar-thumb:hover {
+    background: #666;
+}
+
+/* ===== ゲーム画面のアニメーション ===== */
+
+/* ゲーム画面のアニメーション */
+.unit { position: absolute; width: 80px; height: 80px; background-size: contain; background-repeat: no-repeat; background-position: center bottom; z-index: 15; }
+.damage-pop { position: absolute; color: #fff; font-weight: bold; text-shadow: 2px 2px #000; pointer-events: none; z-index: 50; font-size: 24px; animation: floatUp 0.6s ease-out forwards; }
+
+@keyframes floatUp { 
+    0% { transform: translateY(0); opacity: 1; } 
+    100% { transform: translateY(-50px); opacity: 0; } 
+}
+
+@keyframes shake { 
+    0%,100% { transform: translateX(0); } 
+    25% { transform: translateX(5px); } 
+    75% { transform: translateX(-5px); } 
+}
+
+.shake { animation: shake 0.2s; }
+
+.base-hp-inner { transition: width 0.2s; }
+
+.base-hp-text {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    min-width: 92px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* CD マスク */
+.cd-mask { 
+    position: absolute; 
+    bottom: 0; 
+    width: 100%; 
+    height: 0%; 
+    background: rgba(0,0,0,0.6); 
+    pointer-events: none;
+}
+
+/* 編成画面のカスタムスタイル */
+#deck-char-preview {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* タブのスクロール対応 */
+#deck-char-tabs {
+    scrollbar-width: thin;
+    scrollbar-color: #f59e0b #fed7aa;
+}
+
+#deck-char-tabs::-webkit-scrollbar {
+    height: 6px;
+}
+
+/* ===== キャラ編成画面 ===== */
+
+/* 全体的なスマートフォン対応 */
+.deck-menu {
+    -webkit-user-select: none;
+    user-select: none;
+    overscroll-behavior: contain;
+}
+
+/* 横スクロール可能な編成スロット */
+#deck-selected-slots {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(209, 213, 219, 0.5) transparent;
+    -webkit-overflow-scrolling: touch;
+}
+
+#deck-selected-slots::-webkit-scrollbar {
+    height: 4px;
+}
+
+#deck-selected-slots::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#deck-selected-slots::-webkit-scrollbar-thumb {
+    background: rgba(209, 213, 219, 0.5);
+    border-radius: 2px;
+}
+
+/* キャラクター選択グリッド */
+#deck-char-grid {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* 画像全体の最適化 */
+#deck-char-grid img,
+#deck-selected-slots img,
+[style*="background:url"] {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* モバイルタッチ対応 */
+@media (hover: none) and (pointer: coarse) {
+    button:active {
+        transform: translateY(2px);
+    }
+}
+
+/* スマートフォンの安全域対応 */
+@supports (padding: max(0px)) {
+    body {
+        padding-left: max(12px, env(safe-area-inset-left));
+        padding-right: max(12px, env(safe-area-inset-right));
+    }
+}
+
+#deck-char-tabs::-webkit-scrollbar-track {
+    background: #fed7aa;
+    border-radius: 10px;
+}
+
+#deck-char-tabs::-webkit-scrollbar-thumb {
+    background: #f59e0b;
+    border-radius: 10px;
+}
+
+/* 編成リストのスクロール対応 */
+#deck-selected-list-inline {
+    scrollbar-width: thin;
+    scrollbar-color: #3b82f6 #dbeafe;
+}
+
+#deck-selected-list-inline::-webkit-scrollbar {
+    width: 6px;
+}
+
+#deck-selected-list-inline::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#deck-selected-list-inline::-webkit-scrollbar-thumb {
+    background: #3b82f6;
+    border-radius: 3px;
+}
