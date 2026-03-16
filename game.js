@@ -33,6 +33,7 @@ function resizeApp() {
 }
 
 function showStageSelect() {
+    document.getElementById('common-header').style.display = 'block';
     document.getElementById('home-menu').style.display = 'none';
     document.getElementById('stage-menu').style.display = 'flex';
     const container = document.getElementById('stage-list-container');
@@ -47,12 +48,14 @@ function showStageSelect() {
 }
 
 function showHome() {
+    document.getElementById('common-header').style.display = 'block';
     document.getElementById('home-menu').style.display = 'flex';
     document.getElementById('stage-menu').style.display = 'none';
     document.getElementById('deck-menu').style.display = 'none';
 }
 
 function showDeckEdit() {
+    document.getElementById('common-header').style.display = 'block';
     document.getElementById('home-menu').style.display = 'none';
     document.getElementById('deck-menu').style.display = 'flex';
     
@@ -261,6 +264,7 @@ function confirmDeck() {
 function initBattle(stageId) {
     loadGameData();
     currentStage = JSON.parse(JSON.stringify(STAGE_DATA[stageId]));
+    document.getElementById('common-header').style.display = 'none';
     document.getElementById('start-overlay').style.display = 'none';
     document.getElementById('battle-ui').style.display = 'flex';
     document.getElementById('game-container').style.background = currentStage.bg;
@@ -338,14 +342,16 @@ function moveAndAttack(units, targets, side) {
     const playerBase = document.getElementById('player-base');
     const enemyBaseRight = enemyBase.offsetLeft + enemyBase.offsetWidth;
     const playerBaseLeft = playerBase.offsetLeft;
+    const unitWidth = 80;
 
     for (let i = units.length - 1; i >= 0; i--) {
         const u = units[i];
         if (u.hp <= 0) { if (side === 'enemy') money += u.data.reward; u.el.remove(); units.splice(i, 1); continue; }
         if (u.kb > 0) { u.kb--; u.x += (side === 'player' ? 3 : -3); u.el.style.left = u.x + 'px'; continue; }
         let target = null;
+        // すり抜け防止: 敵ユニットはユニットの右端(u.x+unitWidth)で城との距離を判定する
         if (side === 'player' && u.x <= enemyBaseRight + u.data.range) target = 'base';
-        else if (side === 'enemy' && u.x >= playerBaseLeft - u.data.range) target = 'base';
+        else if (side === 'enemy' && (u.x + unitWidth) >= playerBaseLeft - u.data.range) target = 'base';
         if (!target) target = targets.find(t => side === 'player' ? (u.x - t.x <= u.data.range && u.x > t.x) : (t.x - u.x <= u.data.range && t.x > u.x));
         
         if (target) {
@@ -355,7 +361,13 @@ function moveAndAttack(units, targets, side) {
                 else { if (u.data.area) targets.forEach(t => { if (Math.abs(t.x - u.x) <= u.data.range + 50) applyDamage(t, u.atk); }); else applyDamage(target, u.atk); }
                 u.atkFrame = 0;
             }
-        } else { u.x += u.data.speed * (side === 'player' ? -1 : 1); u.el.style.left = u.x + 'px'; }
+        } else {
+            u.x += u.data.speed * (side === 'player' ? -1 : 1);
+            // すり抜け防止: 城の境界を越えないようにクランプ
+            if (side === 'player') u.x = Math.max(u.x, enemyBaseRight);
+            else u.x = Math.min(u.x, playerBaseLeft - unitWidth);
+            u.el.style.left = u.x + 'px';
+        }
     }
 }
 
@@ -374,9 +386,10 @@ function createUnit(data, side) {
     const unitWidth = 80;
     const enemyBase = document.getElementById('enemy-base');
     const playerBase = document.getElementById('player-base');
+    // 城の中央付近からスポーン（城z-index=20 > ユニットz-index=15 のため城の裏に隠れて出てくる演出になる）
     const startX = side === 'player'
-        ? Math.max(0, playerBase.offsetLeft - unitWidth - 10)
-        : enemyBase.offsetLeft + enemyBase.offsetWidth + 10;
+        ? playerBase.offsetLeft + Math.floor(playerBase.offsetWidth / 2) - Math.floor(unitWidth / 2)
+        : enemyBase.offsetLeft + Math.floor(enemyBase.offsetWidth / 2) - Math.floor(unitWidth / 2);
     const lv = side === 'player' ? (ownedCats[data.id] || 1) : 1;
     const mult = 1 + (lv - 1) * 0.1;
     const obj = { el, data, side, hp: data.hp * mult, maxHp: data.hp * mult, atk: data.atk * mult, x: startX, kb: 0 };
