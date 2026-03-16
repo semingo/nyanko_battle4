@@ -14,12 +14,12 @@ const CATS = [
 ];
 
 const ENEMIES = {
-    dog:  { name: 'わんこ', hp: 90,  atk: 12,  speed: 1.8, range: 40, reward: 30, img: 'dog.png', scale: 1.2, bottom: 30 },
-    snk:  { name: 'にょろ', hp: 60,  atk: 6,   speed: 3.5, range: 35, reward: 20, img: 'snk.png', scale: 1.05, bottom: 40 },
-    pig:  { name: 'メェメェ', hp: 500, atk: 40, speed: 1.5, range: 50, reward: 150, img: 'pig.png', scale: 2, bottom: 60 },
-    hippo:{ name: 'カバちゃん', hp: 1800, atk: 90, speed: 1.0, range: 60, reward: 400, img: 'hippo.png', scale: 1.7, bottom: 40 },
-    gori: { name: 'ゴリさん', hp: 4500, atk: 160, speed: 2.2, range: 55, reward: 650, img: 'gori.png', scale: 1.6, bottom: 40 },
-    seal: { name: 'アザラシ', hp: 200, atk: 10, speed: 1.2, range: 55, reward: 1000, img: 'seal.png', scale: 1.6, bottom: 40 }
+    dog:  { name: 'わんこ', hp: 90,  atk: 12,  speed: 1.8, range: 40, reward: 30, img: 'dog.png', scale: 1.2, bottom: 25 },
+    snk:  { name: 'にょろ', hp: 60,  atk: 6,   speed: 3.5, range: 35, reward: 20, img: 'snk.png', scale: 1.05, bottom: 35 },
+    pig:  { name: 'メェメェ', hp: 500, atk: 40, speed: 1.5, range: 50, reward: 150, img: 'pig.png', scale: 2, bottom: 40 },
+    hippo:{ name: 'カバちゃん', hp: 1800, atk: 90, speed: 1.0, range: 60, reward: 400, img: 'hippo.png', scale: 1.7, bottom: 30 },
+    gori: { name: 'ゴリさん', hp: 4500, atk: 160, speed: 2.2, range: 55, reward: 650, img: 'gori.png', scale: 1.6, bottom: 30 },
+    seal: { name: 'アザラシ', hp: 200, atk: 10, speed: 1.2, range: 55, reward: 1000, img: 'seal.png', scale: 1.6, bottom: 33 }
 };
 
 const STAGE_DATA = [

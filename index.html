@@ -32,7 +32,7 @@
 
     <div id="start-overlay" class="fixed inset-0 bg-black bg-opacity-70 z-50 flex justify-center items-center">
         <div id="home-menu" class="menu-content bg-gradient-to-r from-orange-400 to-orange-600 border-6 border-white rounded-3xl p-8 md:p-10 text-center flex flex-col items-center justify-center w-11/12 md:max-w-md shadow-2xl">
-                <h1 class="game-title text-4xl md:text-5xl text-white font-black mb-8 md:mb-10" style="text-shadow: 3px 3px 0 #c0392b, -2px -2px 0 #c0392b, 2px -2px 0 #c0392b, -2px 2px 0 #c0392b; transform: rotate(-2deg);">にゃんこ大戦争風</h1>
+                <h1 class="game-title text-4xl md:text-5xl text-white font-black mt-10 mb-8 md:mt-14 md:mb-10" style="text-shadow: 3px 3px 0 #c0392b, -2px -2px 0 #c0392b, 2px -2px 0 #c0392b, -2px 2px 0 #c0392b; transform: rotate(-2deg);">にゃんこ大戦争風</h1>
                 <button class="main-btn w-full md:max-w-xs bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-full border-b-4 border-red-700 active:border-b-0 active:translate-y-1 mb-4 transition-all" onclick="showStageSelect()">戦闘開始</button>
                 <button class="sub-btn w-full md:max-w-xs bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-full border-b-4 border-blue-700 active:border-b-0 active:translate-y-1 mb-4 transition-all" onclick="showDeckEdit()">編成</button>
                 <button class="sub-btn w-full md:max-w-xs bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-full border-b-4 border-blue-700 active:border-b-0 active:translate-y-1 transition-all" onclick="location.href='gacha.html'">ガチャ画面へ</button>
@@ -66,7 +66,7 @@
             </div>
     </div>
 
-    <div id="battle-ui" class="ui-main flex gap-2 md:gap-4 w-full bg-yellow-900 border-4 border-black rounded-none p-2 md:p-3" style="display:none; height: 210px;">
+    <div id="battle-ui" class="ui-main flex gap-2 md:gap-4 w-full bg-yellow-900 border-4 border-black rounded-none p-2 md:p-3" style="display:none; height: 240px; max-height: 34vh;">
         <div class="side-control flex flex-col gap-1 flex-shrink-0">
             <div class="worker-btn bg-orange-600 hover:bg-orange-700 border-3 border-orange-500 rounded-lg flex flex-col items-center justify-center cursor-pointer text-white font-bold p-1 md:p-2 w-20 h-20 md:w-24 md:h-24 transition text-xs md:text-sm" onclick="upgradeWorker()">
                 <span>働きネコ</span>

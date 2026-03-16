@@ -55,13 +55,16 @@ function showHome() {
 }
 
 function showDeckEdit() {
+    // ガチャ後の最新所持状況を編成画面に反映
+    loadGameData();
     document.getElementById('common-header').style.display = 'block';
     document.getElementById('home-menu').style.display = 'none';
     document.getElementById('deck-menu').style.display = 'flex';
     
     // グローバルな編成配列を毎回再構築して表示を同期
     window.deck = new Array(10).fill(null);
-    currentDeck.forEach((catId, idx) => {
+    const ownedDeck = currentDeck.filter(catId => ownedCats[catId]);
+    ownedDeck.forEach((catId, idx) => {
         if (idx < 10) window.deck[idx] = catId;
     });
     selectedSlotIndex = null;
@@ -380,7 +383,8 @@ function createUnit(data, side) {
     const el = document.createElement('div');
     el.className = 'unit';
     el.style.backgroundImage = `url('${data.img}')`;
-    el.style.transform = `scale(${data.scale})`;
+    el.style.setProperty('--unit-scale', data.scale);
+    el.style.transform = 'scale(var(--unit-scale))';
     el.style.bottom = (data.bottom || 40) + 'px';
     
     const unitWidth = 80;
@@ -424,9 +428,9 @@ function initDeckUI() {
             } 
         };
         btn.innerHTML = `
-            <div class="absolute top-1 left-1 bg-yellow-400 text-black text-xs font-bold px-2 py-0.5 rounded z-10">Lv.${ownedCats[cat.id]}</div>
+            <div class="unit-level-tag absolute top-1 left-1 bg-yellow-400 text-black text-xs font-bold px-2 py-0.5 rounded z-10">Lv.${ownedCats[cat.id]}</div>
             <div class="w-full h-4/5 flex items-center justify-center" style="background:url('${cat.img}') center/contain no-repeat;transform:scale(${cat.scale});"></div>
-            <div class="absolute bottom-0 w-full bg-black bg-opacity-80 text-xs md:text-sm font-bold text-center py-0.5">¥${cat.cost}</div>
+            <div class="unit-cost-tag absolute bottom-0 w-full bg-black bg-opacity-80 text-xs md:text-sm font-bold text-center py-0.5">¥${cat.cost}</div>
             <div class="cd-mask absolute bottom-0 w-full bg-black bg-opacity-60 pointer-events-none" id="mask-${cat.id}" style="height:0%;"></div>
         `;
         grid.appendChild(btn);
